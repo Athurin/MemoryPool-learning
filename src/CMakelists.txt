@@ -4,7 +4,33 @@ PROJECT(MemoryPool-learning)
 
 set(CMAKE_CXX_STANDARD 11) #设置C++标准
 
-add_executable(${PROJECT_NAME} 
-	test.cpp
-	)
+# add_executable(${PROJECT_NAME} 
+#	test.cpp
+#	)
+
+# 1. 告诉编译器去哪里找 .tcc（和 .hpp）
+# target_include_directories(${PROJECT_NAME}
+#     PUBLIC
+#         ${CMAKE_CURRENT_SOURCE_DIR} ./
+# )
+
+# 2. 真正参与编译的只有 .cpp
+add_executable(${PROJECT_NAME}
+    test.cpp
+)
+
+# 3. （可选）让 IDE 也显示 .tcc / .hpp
+target_sources(${PROJECT_NAME} PRIVATE
+    StackAlloc.h
+    MemoryPool.h
+    MemoryPool.tcc
+)
+
+# 使用 source_group 命令指定文件的显示位置
+source_group("Header Files" FILES
+    StackAlloc.h
+    MemoryPool.h
+    MemoryPool.tcc
+)
+
 
